@@ -1,3 +1,9 @@
-<div>
-    <h2>Welcome, {{ profile?.firstName + " " + profile?.lastName }}</h2>
+<div class="card">
+    <button></button>
+    @if (profile$ | async; as profile) {
+        <h2>Welcome, {{ profile.firstName + " " + profile.lastName }}</h2>
+    }
+    @else {
+        <h2>Loading...</h2>
+    }
 </div>

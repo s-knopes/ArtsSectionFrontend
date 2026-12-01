@@ -9,7 +9,7 @@ import { ProfileDto } from '../models/profileDto';
 export class ProfileService {
   constructor(private http: HttpClient){}
 
-  getProfile(): Observable<ProfileDto> {
-    return this.http.get<ProfileDto>('http://localhost:5142/api/profile');
+  async getProfile(): Promise<Observable<ProfileDto>> {
+    return await this.http.get<ProfileDto>('http://localhost:5142/api/profile');
   }
 }
