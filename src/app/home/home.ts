@@ -11,7 +11,6 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './home.css',
 })
 export class Home {
-
   constructor(private profileService: ProfileService){}
 
   profile$!: Observable<ProfileDto>;
