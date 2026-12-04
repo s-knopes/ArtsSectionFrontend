@@ -1,9 +1,36 @@
-<div class="card ms-5 me-5">
-    <button></button>
+<div class="card mt-3 ms-5 me-5">
     @if (profile$ | async; as profile) {
         <h2>Welcome, {{ profile.firstName + " " + profile.lastName }}</h2>
     }
     @else {
         <h2>Loading...</h2>
     }
+
+    <div class="row mt-3 ms-3 me-3 mb-3">
+        <div class="col-md-3">
+            <div class="card">
+                <!-- todo make these component FeaturedReviewComponents -->
+                <h3>Film</h3>
+                <app-featured-review-component></app-featured-review-component>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <h3>TV</h3>
+                <app-featured-review-component></app-featured-review-component>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <h3>Literature</h3>
+                <app-featured-review-component></app-featured-review-component>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <h3>Music</h3>
+                <app-featured-review-component></app-featured-review-component>
+            </div>
+        </div>
+    </div>
 </div>

@@ -3,14 +3,16 @@ import { ProfileDto } from '../models/profileDto';
 import { ProfileService } from '../services/profile-service';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { FeaturedReviewComponent } from '../featured-review-component/featured-review-component';
  
 @Component({
   selector: 'app-home',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, FeaturedReviewComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
+
   constructor(private profileService: ProfileService){}
 
   profile$!: Observable<ProfileDto>;
