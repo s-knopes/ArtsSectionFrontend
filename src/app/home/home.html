@@ -39,6 +39,18 @@
     </div>
 
     <div>
-        <button class=" mb-3 ms-3 btn btn-primary">Fetch films to console</button>
+        <button class="mb-3 ms-3 btn btn-primary" (click)="getPopularFilms()">Fetch films to console</button>
+    </div>
+    <div class="card">
+        <h3>Results</h3>
+        @for (movie of movies$; track $index) {
+            <div class="ms-3 me-3 mt-3 card">
+                <p><b>{{movie.title}}</b></p>
+                <p>-</p>
+                <p>Overview:</p>
+                <p>{{movie.overview}}</p>
+            </div>
+            
+        }
     </div>
 </div>
