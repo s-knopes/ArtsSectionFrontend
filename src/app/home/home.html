@@ -1,6 +1,6 @@
 <div class="card mt-3 ms-5 me-5">
     @if (profile$ | async; as profile) {
-        <h2>Welcome, {{ profile.firstName + " " + profile.lastName }}</h2>
+        <h2 class="times-new-roman">Welcome, {{ profile.firstName + " " + profile.lastName }}</h2>
     }
     @else {
         <h2>Loading...</h2>
@@ -34,23 +34,44 @@
         </div>
     </div>
 
-    <div>
-        <button class=" mb-3 ms-3 btn btn-primary">Create Review</button>
-    </div>
-
-    <div>
-        <button class="mb-3 ms-3 btn btn-primary" (click)="getPopularFilms()">Fetch films to console</button>
-    </div>
-    <div class="card">
-        <h3>Results</h3>
-        @for (movie of movies$; track $index) {
-            <div class="ms-3 me-3 mt-3 card">
-                <p><b>{{movie.title}}</b></p>
-                <p>-</p>
-                <p>Overview:</p>
-                <p>{{movie.overview}}</p>
+    <app-section-tab-component 
+    [tabs]="tabs"
+    [selectedTab]="activeTab"
+    (selectedTabChange)="OnTabChange($event)"
+    >
+    </app-section-tab-component>
+    <section>
+        <ng-container [ngSwitch]="activeTab">
+            <div *ngSwitchCase="'film'">
+                <app-reviews-section [section]="'Film'"></app-reviews-section>
             </div>
-            
-        }
-    </div>
+            <div *ngSwitchCase="'tv'">
+                <app-reviews-section [section]="'TV'"></app-reviews-section>
+            </div>
+            <div *ngSwitchCase="'literature'">
+                <app-reviews-section [section]="'Literature'"></app-reviews-section>
+            </div>
+            <div *ngSwitchCase="'music'">
+                <app-reviews-section [section]="'Music'"></app-reviews-section>
+            </div>
+        </ng-container>
+    </section>
+
+    <!-- <div *ngIf="false">
+        <div>
+            <button class="mb-3 ms-3 btn btn-primary" (click)="getPopularFilms()">Fetch films to console</button>
+        </div>
+        <div class="card">
+            <h3>Results</h3>
+            @for (movie of movies$; track $index) {
+                <div class="ms-3 me-3 mt-3 card">
+                    <p><b>{{movie.title}}</b></p>
+                    <p>-</p>
+                    <p>Overview:</p>
+                    <p>{{movie.overview}}</p>
+                </div>
+            }
+        </div>
+    </div> -->
+    
 </div>

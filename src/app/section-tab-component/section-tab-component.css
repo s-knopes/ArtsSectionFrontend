@@ -1,0 +1,25 @@
+.tab-bar {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+    border-bottom: 1px solid #ccc;
+}
+
+.tab-bar button {
+    padding: 1rem 1.5rem;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    /* transition: background-color 50ms ease; */
+}
+
+.tab-bar button.active {
+    border-bottom-color: #006400;
+    font-weight: 600;
+}
+
+.tab-bar button:hover {
+    background-color: #eee;
+}
