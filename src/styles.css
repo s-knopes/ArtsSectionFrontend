@@ -6,3 +6,17 @@
     font-style: normal;
     font-display: swap;
 }
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url(/images/paper-texture.jpg.avif);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}

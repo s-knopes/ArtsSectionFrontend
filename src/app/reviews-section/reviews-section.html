@@ -1,8 +1,23 @@
 <div>
     <h2>{{section}}</h2>
     <div>
-        <button class=" mb-3 ms-3 btn btn-primary">Create Review</button>
+        <button class=" mb-3 ms-3 btn btn-primary" (click)="openCreateModal()">Create Review</button>
     </div>
+
+    <div class="card ms-3 me-3" *ngIf="showCreateModal">
+        <div>
+            <p>{{section}}:</p>
+            <input type="string" placeholder="e.g., Pulp Fiction">
+        </div>
+        <div>
+            <p>Rating (out of 10)</p>
+            <input type="number" placeholder="e.g., 7">
+        </div>
+        <div>
+            <button (click)="closeCreateModal()">close</button>
+        </div>
+    </div>
+
     <h3>Reviews</h3>
     <p>No reviews yet!</p>
 </div>
