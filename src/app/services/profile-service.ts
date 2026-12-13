@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ProfileDto } from '../models/profileDto';
-import { TmdbMovie } from '../models/tmdbMovie';
+import { FilmSearchResult } from '../models/filmSearchResult';
 
 @Injectable({
   providedIn: 'root',
@@ -10,9 +10,9 @@ import { TmdbMovie } from '../models/tmdbMovie';
 export class ProfileService {
   constructor(private http: HttpClient){}
 
-  getPopularMovies(): Observable<TmdbMovie[]> {
+  getPopularMovies(query: string): Observable<FilmSearchResult[]> {
     console.log("in the pop movie method");
-    return this.http.get<TmdbMovie[]>('http://localhost:5142/api/film/popular');
+    return this.http.get<FilmSearchResult[]>('http://localhost:5142/api/film/', { params: { query } });
   }
 
 

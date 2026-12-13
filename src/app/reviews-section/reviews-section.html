@@ -6,15 +6,53 @@
 
     <div class="card ms-3 me-3" *ngIf="showCreateModal">
         <div>
-            <p>{{section}}:</p>
-            <input type="string" placeholder="e.g., Pulp Fiction">
+            <p>Search for a film...</p>
+            <input
+            type="search" 
+            [value]="searchTerm"
+            (input)="searchTerm = $any($event.target).value; onSearchChange(searchTerm)"
+            placeholder="Enter a film title...">
         </div>
+
+
+        
+        <!-- <div>
+            <p>Film ID</p>
+            <input type="number" [(ngModel)]="filmId">
+        </div>
+        <div>
+            <p>Title:</p>
+            <input type="string" placeholder="e.g., Pulp Fiction" [(ngModel)]="title">
+        </div>
+        <div>
+            <p>Director:</p>
+            <input type="string" placeholder="e.g., Quentin Tarantino" [(ngModel)]="director">
+        </div>
+        <div>
+            <p>Title:</p>
+            <input type="string" placeholder="e.g., Quentin Tarantino" [(ngModel)]="writer">
+        </div>
+        <div>
+            <p>Year:</p>
+            <input type="number" placeholder="e.g., 1994" [(ngModel)]="year">
+        </div> -->
         <div>
             <p>Rating (out of 10)</p>
             <input type="number" placeholder="e.g., 7">
         </div>
         <div>
-            <button (click)="closeCreateModal()">close</button>
+            <p>Date watched:</p>
+            <input type="string" placeholder="e.g., December 11" [(ngModel)]="dateWatched">
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <button (click)="closeCreateModal()">save</button>
+            </div>
+            <div class="col-md-1">
+                <button (click)="closeCreateModal()">close</button>
+            </div>
+        </div>
+        <div>
         </div>
     </div>
 

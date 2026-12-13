@@ -1,12 +1,13 @@
 import { Component, Input } from '@angular/core';
 import { ProfileDto } from '../models/profileDto';
-import { TmdbMovie } from '../models/tmdbMovie';
+import { FilmSearchResult } from '../models/filmSearchResult';
 import { ProfileService } from '../services/profile-service';
 import { Observable } from 'rxjs';
 import { AsyncPipe, NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
 import { FeaturedReviewComponent } from '../featured-review-component/featured-review-component';
 import { SectionTabComponent, TabItem } from '../section-tab-component/section-tab-component';
 import { ReviewsSection } from '../reviews-section/reviews-section';
+import { NgModel } from '@angular/forms';
  
 @Component({
   selector: 'app-home',
@@ -20,7 +21,7 @@ export class Home {
 
   profile$!: Observable<ProfileDto>;
 
-  movies$: TmdbMovie[] = [];
+  movies$: FilmSearchResult[] = [];
 
   tabs: TabItem[] = [
     { id: 'film', label: 'Film' },
@@ -36,7 +37,7 @@ export class Home {
   }
 
   getPopularFilms(): void {
-    this.profileService.getPopularMovies().subscribe({
+    this.profileService.getPopularMovies("test").subscribe({
       next: films => {
         this.movies$ = films;
       }
