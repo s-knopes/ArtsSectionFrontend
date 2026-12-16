@@ -13,7 +13,20 @@
             (input)="searchTerm = $any($event.target).value; onSearchChange(searchTerm)"
             placeholder="Enter a film title...">
         </div>
+        <div>
+            <ul class="film-results" *ngIf="results.length > 0">
+                <li *ngFor="let film of results">
+                    <button type="button" class="film-result" (click)="selectFilm(film)">
+                        <p>{{ film.title }}</p>
+                        <p>{{ film.overview }}</p>
+                    </button>
+                </li>
+            </ul>
+        </div>
 
+        <div>
+            <p>Selected Film: <b>{{this.selectedFilm?.title}}</b></p>
+        </div>
 
         
         <!-- <div>

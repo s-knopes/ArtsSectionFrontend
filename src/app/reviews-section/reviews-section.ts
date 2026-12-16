@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common';
+import { NgIf, NgForOf } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FilmEntryCreateDto } from '../models/filmEntryCreateDto';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +7,7 @@ import { catchError, debounceTime, distinctUntilChanged, finalize, of, Subject, 
 import { ProfileService } from '../services/profile-service';
 
 @Component({
-  imports: [NgIf, FormsModule],
+  imports: [NgIf, FormsModule, NgForOf],
   selector: 'app-reviews-section',
   styleUrl: './reviews-section.css',
   templateUrl: './reviews-section.html',
@@ -18,6 +18,7 @@ export class ReviewsSection {
 
   searchTerm = '';
   results: FilmSearchResult[] = [];
+  selectedFilm: FilmSearchResult | null = null;
   isSearching = false;
 
   private readonly searchTerms = new Subject<string>();
@@ -63,6 +64,11 @@ export class ReviewsSection {
     this.saved.emit(filmEntry);
   }
 
+  selectFilm(film: FilmSearchResult): void {
+    this.selectedFilm = film;
+    console.log(this.selectedFilm);
+  }
+
   openCreateModal(): void {
     this.showCreateModal = true;
   }
@@ -100,6 +106,7 @@ export class ReviewsSection {
       takeUntil(this.destroy$)
     ).subscribe(results => {
       this.results = results;
+      console.log(this.results);
     })
   }
 
