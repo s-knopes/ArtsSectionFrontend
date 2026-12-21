@@ -1,27 +1,18 @@
-.film-results {
-  list-style: none;
-  margin: 0.5rem 0;
-  padding: 0;
-  max-height: 18rem;
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 55%);
+}
+
+.modal-window {
+  width: min(100%, 40rem);
+  /* max-height: 90vh; */
   overflow-y: auto;
-}
-
-.film-result {
-  display: flex;
-  width: 100%;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  text-align: left;
-  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 0.5rem;
   background: white;
-  cursor: pointer;
-}
-
-.film-result:hover {
-  background: #f3f3f3;
-}
-
-.film-result.selected {
-  border-color: #6b3fa0;
-  background: #f1eafb;
 }

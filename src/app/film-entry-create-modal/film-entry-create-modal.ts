@@ -1,0 +1,128 @@
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FilmSearchResult } from '../models/filmSearchResult';
+import { catchError, debounceTime, distinctUntilChanged, finalize, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
+import { FormsModule } from '@angular/forms';
+import { FilmEntryCreateDto } from '../models/filmEntryCreateDto';
+import { ProfileService } from '../services/profile-service';
+import { NgFor, NgIf } from '@angular/common';
+
+@Component({
+  imports: [FormsModule, NgIf, NgFor],
+  selector: 'app-film-entry-create-modal',
+  styleUrl: './film-entry-create-modal.css',
+  templateUrl: './film-entry-create-modal.html',
+})
+export class FilmEntryCreateModal {
+
+  constructor(private profileService: ProfileService) {}
+
+  searchTerm = '';
+  results: FilmSearchResult[] = [];
+  selectedFilm: FilmSearchResult | null = null;
+  isSearching = false;
+
+  @Output()
+  saved = new EventEmitter<FilmEntryCreateDto>();
+
+  private readonly searchTerms = new Subject<string>();
+  private readonly destroy$ = new Subject<void>();
+
+  filmId = 0;
+  title = '';
+  director = '';
+  writer = '';
+  year = 0;
+  overview = '';
+  rating = 0;
+  dateWatched = '';
+  posterPath = '';
+
+  @Output() close = new EventEmitter<void>();
+
+  closeModal(): void {
+    this.close.emit();
+  }
+
+  selectFilm(film: FilmSearchResult): void {
+    this.selectedFilm = film;
+    this.searchTerm = '';
+    this.results = [];
+    console.log(this.selectedFilm);
+  }
+
+  onSearchChange(term: string): void {
+    this.searchTerms.next(term);
+    console.log(this.searchTerms);
+  }
+
+  reloadReviews(): void {
+    console.log("reviews reloaded");
+  }
+
+  save(): void {
+    if (this.selectedFilm == null) {
+      console.log("must select film");
+    }
+    else{
+      const filmId = this.selectedFilm!.id;
+      const title = this.selectedFilm.title.trim();
+      const director = "tarantino";
+      const writer = "tarantino";
+      const year = 1994;
+      const overview = this.selectedFilm!.overview.trim();
+      const rating = this.rating;
+      const dateWatched = this.dateWatched.trim();
+      const posterPath = this.posterPath;
+
+      const filmEntry: FilmEntryCreateDto = {
+        filmId: filmId,
+        title: title,
+        director: director,
+        writer: writer,
+        year: year,
+        overview: overview,
+        rating: rating,
+        dateWatched: dateWatched,
+        posterPath: posterPath,
+      }
+
+      // this.saved.emit(filmEntry);
+
+      console.log("film: ")
+      console.log(filmEntry);
+      this.profileService.createFilmEntry(filmEntry).subscribe({
+        next: createdEntry => {
+          this.reloadReviews();
+        }
+      });
+    }
+  }
+
+  ngOnInit(): void {
+    this.searchTerms.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      tap(() => {
+        this.isSearching = true;
+      }),
+
+      switchMap(term => {
+        if (!term.trim()) {
+          this.isSearching = false;
+          return of([]);
+        }
+
+        return this.profileService.searchFilms(term.trim()).pipe(
+          catchError(() => {
+            return of([]);
+          }),
+          finalize(() => this.isSearching = false)
+        );
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe(results => {
+      this.results = results;
+      console.log(this.results);
+    })
+  }
+}

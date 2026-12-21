@@ -1,0 +1,49 @@
+<div>
+    <div>
+        <p>Search for a film...</p>
+        <input
+        type="search" 
+        [value]="searchTerm"
+        (input)="onSearchChange($any($event.target).value)"
+        placeholder="Enter a film title...">
+    </div>
+    <div>
+        <ul class="film-results" *ngIf="results.length > 0">
+            <li *ngFor="let film of results">
+                <button type="button" class="film-result" (click)="selectFilm(film)">
+                    <img [src]="'https://image.tmdb.org/t/p/w342' + film.poster_path">
+                    <p>{{ film.title }}</p>
+                    <p>{{ film.overview }}</p>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <p>Selected Film: <b>{{this.selectedFilm?.title}}</b></p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div>
+                <p>Rating (out of 10)</p>
+                <input type="number" placeholder="e.g., 7">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div>
+                <p>Date watched:</p>
+                <input type="string" placeholder="e.g., December 11" [(ngModel)]="dateWatched">
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <div class="row">
+        <div class="col-md-1">
+            <button (click)="save()">save</button>
+        </div>
+        <button type="button" (click)="closeModal()">Close</button>
+    </div>
+</div>

@@ -4,71 +4,21 @@
         <button class=" mb-3 ms-3 btn btn-primary" (click)="openCreateModal()">Create Review</button>
     </div>
 
-    <div class="card ms-3 me-3" *ngIf="showCreateModal">
-        <div>
-            <p>Search for a film...</p>
-            <input
-            type="search" 
-            [value]="searchTerm"
-            (input)="searchTerm = $any($event.target).value; onSearchChange(searchTerm)"
-            placeholder="Enter a film title...">
-        </div>
-        <div>
-            <ul class="film-results" *ngIf="results.length > 0">
-                <li *ngFor="let film of results">
-                    <button type="button" class="film-result" (click)="selectFilm(film)">
-                        <p>{{ film.title }}</p>
-                        <p>{{ film.overview }}</p>
-                    </button>
-                </li>
-            </ul>
-        </div>
-
-        <div>
-            <p>Selected Film: <b>{{this.selectedFilm?.title}}</b></p>
-        </div>
-
-        
-        <!-- <div>
-            <p>Film ID</p>
-            <input type="number" [(ngModel)]="filmId">
-        </div>
-        <div>
-            <p>Title:</p>
-            <input type="string" placeholder="e.g., Pulp Fiction" [(ngModel)]="title">
-        </div>
-        <div>
-            <p>Director:</p>
-            <input type="string" placeholder="e.g., Quentin Tarantino" [(ngModel)]="director">
-        </div>
-        <div>
-            <p>Title:</p>
-            <input type="string" placeholder="e.g., Quentin Tarantino" [(ngModel)]="writer">
-        </div>
-        <div>
-            <p>Year:</p>
-            <input type="number" placeholder="e.g., 1994" [(ngModel)]="year">
-        </div> -->
-        <div>
-            <p>Rating (out of 10)</p>
-            <input type="number" placeholder="e.g., 7">
-        </div>
-        <div>
-            <p>Date watched:</p>
-            <input type="string" placeholder="e.g., December 11" [(ngModel)]="dateWatched">
-        </div>
-        <div class="row">
-            <div class="col-md-1">
-                <button (click)="closeCreateModal()">save</button>
-            </div>
-            <div class="col-md-1">
-                <button (click)="closeCreateModal()">close</button>
+    @if (showCreateModal) {
+        <div class="modal-backdrop" (click)="closeCreateModal()">
+            <div class="modal-window" (click)="$event.stopPropagation()">
+                <app-film-entry-create-modal
+                    (close)="closeCreateModal()"
+                ></app-film-entry-create-modal>
             </div>
         </div>
-        <div>
-        </div>
-    </div>
+    }
 
-    <h3>Reviews</h3>
-    <p>No reviews yet!</p>
+    <ul>
+        @for (review of reviews; track review.id) {
+            <li>{{ review.title }} | {{ review.rating }} / 10</li>
+        }
+    </ul>
+    
+
 </div>

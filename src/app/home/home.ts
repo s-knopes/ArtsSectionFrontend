@@ -37,7 +37,7 @@ export class Home {
   }
 
   getPopularFilms(): void {
-    this.profileService.getPopularMovies("test").subscribe({
+    this.profileService.searchFilms("test").subscribe({
       next: films => {
         this.movies$ = films;
       }
