@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FilmSearchResult } from '../models/filmSearchResult';
 import { catchError, debounceTime, distinctUntilChanged, finalize, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,12 @@ import { NgFor, NgIf } from '@angular/common';
 })
 export class FilmEntryCreateModal {
 
-  constructor(private profileService: ProfileService) {}
+  @Input()
+  section!: string;
+
+  constructor(private profileService: ProfileService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   searchTerm = '';
   results: FilmSearchResult[] = [];
@@ -58,6 +63,7 @@ export class FilmEntryCreateModal {
 
   reloadReviews(): void {
     console.log("reviews reloaded");
+    this.cdr.markForCheck();
   }
 
   save(): void {
@@ -102,30 +108,34 @@ export class FilmEntryCreateModal {
   }
 
   ngOnInit(): void {
-    this.searchTerms.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      tap(() => {
-        this.isSearching = true;
-      }),
+    if (this.section == "Film") {
+      this.searchTerms.pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        tap(() => {
+          this.isSearching = true;
+        }),
 
-      switchMap(term => {
-        if (!term.trim()) {
-          this.isSearching = false;
-          return of([]);
-        }
-
-        return this.profileService.searchFilms(term.trim()).pipe(
-          catchError(() => {
+        switchMap(term => {
+          if (!term.trim()) {
+            this.isSearching = false;
             return of([]);
-          }),
-          finalize(() => this.isSearching = false)
-        );
-      }),
-      takeUntil(this.destroy$)
-    ).subscribe(results => {
-      this.results = results;
-      console.log(this.results);
-    })
+          }
+
+          return this.profileService.searchFilms(term.trim()).pipe(
+            catchError(() => {
+              return of([]);
+            }),
+            finalize(() => this.isSearching = false)
+          );
+        }),
+        takeUntil(this.destroy$)
+      ).subscribe(results => {
+        this.results = results;
+        console.log(this.results);
+        this.cdr.markForCheck();
+      })
+    }
+    
   }
 }

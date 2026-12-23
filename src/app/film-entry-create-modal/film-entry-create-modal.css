@@ -33,3 +33,11 @@
   border-color: #6b3fa0;
   background: #f1eafb;
 }
+
+.modal-window input,
+.modal-window textarea,
+.modal-window select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}

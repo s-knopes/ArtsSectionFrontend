@@ -7,9 +7,30 @@
     @if (showCreateModal) {
         <div class="modal-backdrop" (click)="closeCreateModal()">
             <div class="modal-window" (click)="$event.stopPropagation()">
-                <app-film-entry-create-modal
-                    (close)="closeCreateModal()"
-                ></app-film-entry-create-modal>
+                <section>
+                    <ng-container [ngSwitch]="section">
+                        <div *ngSwitchCase="'Film'">
+                            <app-film-entry-create-modal [section]="this.section"
+                            (close)="closeCreateModal()"
+                            ></app-film-entry-create-modal>
+                        </div>
+                        <div *ngSwitchCase="'TV'">
+                            <app-tv-entry-create-modal [section]="this.section"
+                            (close)="closeCreateModal()"
+                            ></app-tv-entry-create-modal>
+                        </div>
+                        <div *ngSwitchCase="'Literature'">
+                            <app-literature-entry-create-modal [section]="this.section"
+                            (close)="closeCreateModal()"
+                            ></app-literature-entry-create-modal>
+                        </div>
+                        <div *ngSwitchCase="'Music'">
+                            <app-music-entry-create-modal [section]="this.section"
+                            (close)="closeCreateModal()"
+                            ></app-music-entry-create-modal>
+                        </div>
+                    </ng-container>
+                </section>
             </div>
         </div>
     }

@@ -1,0 +1,58 @@
+<div class="modal-window">
+    <div>
+        <p>Search for a TV show...</p>
+        <input
+        type="search" 
+        [value]="searchTerm"
+        (input)="onSearchChange($any($event.target).value)"
+        placeholder="Enter a TV title...">
+    </div>
+    <div>
+        <ul class="tv-results" *ngIf="results.length > 0">
+            <li *ngFor="let show of results">
+                <button type="button" class="tv-result" (click)="selectShow(show)">
+                    <img [src]="'https://image.tmdb.org/t/p/w342' + show.poster_path">
+                    <p>{{ show.name }}</p>
+                    <p>{{ show.overview }}</p>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <p>Selected TV Show: <b>{{this.selectedShow?.name}}</b></p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div>
+                <p>Rating (out of 10)</p>
+                <input type="number" placeholder="e.g., 7">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div>
+                <p>Date watched:</p>
+                <input type="string" placeholder="e.g., December 11" [(ngModel)]="dateWatched">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div>
+                <p>Review</p>
+                <input type="string" placeholder="e.g., write what you think" [(ngModel)]="review">
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <div class="row">
+        <div class="col-md-1">
+            <button (click)="save()">save</button>
+        </div>
+        <button type="button" (click)="closeModal()">Close</button>
+    </div>
+</div>
