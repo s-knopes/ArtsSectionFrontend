@@ -37,6 +37,8 @@ export class ReviewsSection {
     // ToDo: switch based on section
     this.profileService.getFilmEntries().subscribe({
       next: reviews => {
+        console.log("review:")
+        console.log(reviews);
         this.reviews = reviews;
       }
     });

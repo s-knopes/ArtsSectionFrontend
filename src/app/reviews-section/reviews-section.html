@@ -16,7 +16,20 @@
 
     <ul>
         @for (review of reviews; track review.id) {
-            <li>{{ review.title }} | {{ review.rating }} / 10</li>
+            
+            <div class="card mt-3">
+                <div class="row">
+                    <div class="col-md-1">
+                        <div class="review-img">
+                            <img [src]="'https://image.tmdb.org/t/p/w342' + review.posterPath">
+                        </div>
+                    </div>
+                    <div class="col-md-11">
+                        <p><b><i>{{ review.title }}</i></b> ({{review.year}})</p>
+                        <p>{{ review.review }}</p>
+                    </div>
+                </div>
+            </div>
         }
     </ul>
     

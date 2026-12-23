@@ -31,9 +31,10 @@ export class FilmEntryCreateModal {
   title = '';
   director = '';
   writer = '';
-  year = 0;
+  year = '';
   overview = '';
   rating = 0;
+  review = '';
   dateWatched = '';
   posterPath = '';
 
@@ -66,13 +67,14 @@ export class FilmEntryCreateModal {
     else{
       const filmId = this.selectedFilm!.id;
       const title = this.selectedFilm.title.trim();
-      const director = "tarantino";
-      const writer = "tarantino";
-      const year = 1994;
+      const director = "";
+      const writer = "";
+      const year = Number(this.selectedFilm.release_date.substring(0, 4));
       const overview = this.selectedFilm!.overview.trim();
       const rating = this.rating;
+      const review = this.review;
       const dateWatched = this.dateWatched.trim();
-      const posterPath = this.posterPath;
+      const posterPath = this.selectedFilm.poster_path;
 
       const filmEntry: FilmEntryCreateDto = {
         filmId: filmId,
@@ -82,6 +84,7 @@ export class FilmEntryCreateModal {
         year: year,
         overview: overview,
         rating: rating,
+        review: review,
         dateWatched: dateWatched,
         posterPath: posterPath,
       }

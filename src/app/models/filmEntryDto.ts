@@ -7,6 +7,7 @@ export interface FilmEntryDto {
     year: number;
     overview: string;
     rating: number;
+    review: string;
     dateWatched: string;
     posterPath: string;
 }
